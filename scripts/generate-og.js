@@ -1,5 +1,5 @@
 /**
- * OG Image Generator — meghaboi.qzz.io
+ * OG Image Generator — meghanadh.online
  *
  * Usage:
  *   node generate-og.js --essay "07" --category "MARKETS" --line1 "$1.77 TRILLION" --line2 "ON VIBES" --out "trillion-on-vibes.png"

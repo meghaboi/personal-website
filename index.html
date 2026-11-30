@@ -12,39 +12,49 @@
       name="keywords"
       content="Meghanadh Pamidi, game developer Hyderabad, AI engineer India, RAG developer, Python developer, Unity developer"
     />
-    <link rel="canonical" href="https://meghaboi.qzz.io/" />
+    <link rel="canonical" href="https://meghanadh.online/" />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="alternate icon" href="/favicon.svg" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Meghanadh Pamidi" />
-    <meta property="og:url" content="https://meghaboi.qzz.io/" />
+    <meta property="og:url" content="https://meghanadh.online/" />
     <meta property="og:title" content="Meghanadh Pamidi // Game Dev & AI Engineer" />
     <meta property="og:description" content="Self-taught since 13. Building games, AI pipelines, and the backend that holds it all together. Hyderabad, IN." />
-    <meta property="og:image" content="https://meghaboi.qzz.io/og/home.png" />
+    <meta property="og:image" content="https://meghanadh.online/og/home.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Meghanadh Pamidi // Game Dev & AI Engineer" />
     <meta name="twitter:description" content="Self-taught since 13. Building games, AI pipelines, and the backend that holds it all together." />
-    <meta name="twitter:image" content="https://meghaboi.qzz.io/og/home.png" />
-    <meta name="theme-color" content="#FFFDF5" />
+    <meta name="twitter:image" content="https://meghanadh.online/og/home.png" />
+    <meta name="theme-color" content="#0b0420" />
+
+    <script>
+      // Flag JS early so the preloader only shows when scripts can dismiss it.
+      // Failsafe: if the main module never boots (blocked CDN, old browser), drop the preloader.
+      document.documentElement.classList.add('js', 'is-loading');
+      setTimeout(function () {
+        if (!window.__mpBoot) document.documentElement.classList.remove('is-loading');
+      }, 6000);
+    </script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Mr+Dafoe&family=Space+Grotesk:wght@400;500;700&family=Unbounded:wght@500;800;900&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="vice/vice.css" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "Person",
         "name": "Meghanadh Pamidi",
         "jobTitle": "Game Developer & AI Engineer",
-        "url": "https://meghaboi.qzz.io/",
+        "url": "https://meghanadh.online/",
         "address": {
           "@type": "PostalAddress",
           "addressLocality": "Hyderabad",
@@ -55,90 +65,124 @@
     </script>
   </head>
   <body>
-    <header class="site-header" id="top">
-      <nav class="navbar container" aria-label="Primary">
-        <a href="#top" class="brand" aria-label="Meghanadh Pamidi Home">MEGHANADH //</a>
+    <a class="skip-link" href="#main">Skip to content</a>
 
-        <ul class="nav-links desktop-nav">
-          <li><a href="#experience">Experience</a></li>
-          <li><a href="#projects">Work</a></li>
-          <li><a href="#blogs">Blog</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a href="#contact">Contact</a></li>
+    <!-- ============ PRELOADER ============ -->
+    <div class="preloader" id="preloader" aria-hidden="true">
+      <div class="pre-fx" data-fx="terminal"></div>
+      <div class="pre-scan"></div>
+      <div class="pre-hud">
+        <div class="pre-top">
+          <span>NEON_OS v8.6</span>
+          <span class="pre-blink">● REC</span>
+        </div>
+        <div class="pre-center">
+          <p class="pre-kicker">now loading</p>
+          <p class="pre-name">Meghanadh</p>
+          <ol class="pre-log" aria-hidden="true"></ol>
+        </div>
+        <div class="pre-bottom">
+          <span class="pre-count"><span class="pre-num">000</span><small>%</small></span>
+          <div class="pre-bar"><i></i></div>
+          <span class="pre-skip">click anywhere · sound on</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ CHROME ============ -->
+    <div class="cursor" aria-hidden="true"><span class="cursor-ring"></span><span class="cursor-dot"></span><span class="cursor-label"></span></div>
+    <div class="grain" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <nav class="navbar" aria-label="Primary">
+        <a href="#home" class="brand magnetic" aria-label="Meghanadh Pamidi, back to top">
+          <span class="brand-script">M</span><span class="brand-mono">//P</span>
+        </a>
+        <ul class="nav-links">
+          <li><a href="#about" data-text="About">About</a></li>
+          <li><a href="#experience" data-text="Experience">Experience</a></li>
+          <li><a href="#projects" data-text="Work">Work</a></li>
+          <li><a href="#blogs" data-text="Blog">Blog</a></li>
+          <li><a href="#contact" data-text="Contact">Contact</a></li>
         </ul>
-
-        <button
-          class="menu-toggle"
-          type="button"
-          aria-label="Open navigation"
-          aria-expanded="false"
-          aria-controls="mobile-sidebar"
-        >
-          <span></span>
-          <span></span>
-          <span></span>
+        <div class="nav-hud">
+          <span class="hud-dot"></span><span class="nav-clock" aria-label="Local time in Hyderabad">HYD --:--</span>
+        </div>
+        <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="menu">
+          <span></span><span></span>
         </button>
       </nav>
     </header>
 
-    <div class="mobile-overlay" aria-hidden="true"></div>
-
-    <aside class="mobile-sidebar" id="mobile-sidebar" aria-hidden="true">
-      <button class="sidebar-close" type="button" aria-label="Close navigation">X</button>
-      <ul class="mobile-nav-links">
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#projects">Work</a></li>
-        <li><a href="#blogs">Blog</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#contact">Contact</a></li>
+    <div class="menu" id="menu" aria-hidden="true">
+      <div class="menu-sun" aria-hidden="true"></div>
+      <ul class="menu-links">
+        <li><a href="#about"><small>01</small>About</a></li>
+        <li><a href="#experience"><small>02</small>Experience</a></li>
+        <li><a href="#projects"><small>03</small>Work</a></li>
+        <li><a href="#blogs"><small>04</small>Blog</a></li>
+        <li><a href="#contact"><small>05</small>Contact</a></li>
       </ul>
-    </aside>
+      <p class="menu-foot">HYDERABAD, IN // OPEN FOR WORK</p>
+    </div>
 
-    <main>
-      <section class="hero" id="home">
-        <div class="hero-deco square-1" aria-hidden="true"></div>
-        <div class="hero-deco circle-1" aria-hidden="true"></div>
-        <div class="hero-deco badge-1" aria-hidden="true">SINCE AGE 13</div>
+    <button class="now-playing" type="button" data-sound-toggle aria-pressed="false" aria-label="Toggle background music">
+      <span class="np-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="np-label">SOUND OFF</span>
+      <span class="np-track" aria-hidden="true">TRACK 00 — INTRO</span>
+    </button>
 
-        <div class="container hero-content">
-          <p class="hero-eyebrow">HYDERABAD, IN // DEVELOPER</p>
-          <h1 class="hero-title">
-            <span class="hero-line">GAME DEV.</span>
-            <span class="hero-line">AI ENGINEER.</span>
-            <span class="hero-line">BUILDER.</span>
-          </h1>
-          <p class="hero-subtext">
-            Self-taught since 13. I build games, train models, and write the backend that holds it all together.
+
+    <main id="main">
+      <!-- ============ HERO ============ -->
+      <section class="hero" id="home" data-track="TRACK 00 — INTRO">
+        <div class="hero-galaxy" data-fx="galaxy" aria-hidden="true"></div>
+        <div class="hero-terrain" data-fx="topography" aria-hidden="true"></div>
+        <div class="hero-vignette" aria-hidden="true"></div>
+
+        <div class="hero-inner">
+          <h1 class="sr-only">Meghanadh Pamidi: game developer, AI engineer, builder</h1>
+          <div class="hero-logo" data-fx="neon" aria-hidden="true">
+            <span class="neon-fallback">Meghanadh</span>
+          </div>
+          <p class="hero-roles" aria-hidden="true">
+            <span>Game Dev</span><i>/</i><span>AI Engineer</span><i>/</i><span>Builder</span>
           </p>
-          <a class="btn" href="#projects">SEE MY WORK &rarr;</a>
         </div>
+
+        <span class="scroll-cue hud" aria-hidden="true">Scroll <i></i></span>
       </section>
 
-      <section class="about" id="about">
-        <div class="container about-layout">
-          <div class="about-text reveal-on-scroll">
-            <p class="about-quote">"DROPPED OUT AT 13. BEEN BUILDING EVER SINCE."</p>
-            <p class="about-description">
-              I started with game dev because I wanted to make the games I could not find. That obsession grew into AI
-              pipelines, backend systems, and whatever the next interesting problem turned out to be. Based in
-              Hyderabad, open to freelance work and interesting collabs.
-            </p>
+      <!-- ============ ABOUT / MANIFESTO ============ -->
+      <section class="manifesto" id="about" data-track="TRACK 01 — THE ORIGIN">
+        <div class="container">
+          <p class="track-label"><span>01</span> The origin</p>
+          <div class="manifesto-grid">
+          <div class="manifesto-copy">
+          <p class="manifesto-quote" data-split="chars">"Dropped out at 13. Been building ever since."</p>
+          <p class="manifesto-text" data-scrub-words>
+            I started with <em>game dev</em> because I wanted to make the games I could not find. That obsession grew
+            into <em>AI pipelines</em>, <em>backend systems</em>, and whatever the next interesting problem turned out
+            to be. Based in <em>Hyderabad</em>, open to freelance work and interesting collabs.
+          </p>
+          </div>
+          <div class="manifesto-orb" data-fx="orb" aria-hidden="true"></div>
           </div>
 
           <div class="stats-grid">
-            <article class="stat-chip reveal-on-scroll">
-              <p class="stat-value">4+ YEARS</p>
+            <article class="stat-chip" data-tilt>
+              <p class="stat-value"><span data-count="4">4</span>+ YRS</p>
               <p class="stat-label">Building</p>
             </article>
-            <article class="stat-chip reveal-on-scroll">
+            <article class="stat-chip" data-tilt>
               <p class="stat-value">GAME DEV</p>
               <p class="stat-label">Where it started</p>
             </article>
-            <article class="stat-chip reveal-on-scroll">
+            <article class="stat-chip" data-tilt>
               <p class="stat-value">AI + BACKEND</p>
               <p class="stat-label">Where it went</p>
             </article>
-            <article class="stat-chip reveal-on-scroll">
+            <article class="stat-chip" data-tilt>
               <p class="stat-value">HYDERABAD</p>
               <p class="stat-label">Based in</p>
             </article>
@@ -147,31 +191,34 @@
       </section>
 
       <!-- ============ BY THE NUMBERS ============ -->
-      <section class="by-the-numbers" id="numbers">
+      <section class="numbers" id="numbers" data-track="TRACK 02 — BY THE NUMBERS">
+        <div class="numbers-marquee" aria-hidden="true">
+          <div class="marquee-row" data-marquee="1"><span>BY THE NUMBERS ✦ BY THE NUMBERS ✦ BY THE NUMBERS ✦&nbsp;</span></div>
+        </div>
         <div class="container">
-          <h2 class="section-title reveal-on-scroll">BY THE <span>NUMBERS</span></h2>
+          <h2 class="section-title" data-split="chars">By the <em>numbers</em></h2>
           <div class="numbers-grid">
-            <div class="number-card reveal-on-scroll">
-              <span class="number-val">4+ Years</span>
+            <div class="number-card" data-tilt>
+              <span class="number-val"><span data-count="4">4</span>+ Years</span>
               <span class="number-desc">Building software systems</span>
             </div>
-            <div class="number-card reveal-on-scroll">
-              <span class="number-val">10+</span>
+            <div class="number-card" data-tilt>
+              <span class="number-val"><span data-count="10">10</span>+</span>
               <span class="number-desc">Deployed products</span>
             </div>
-            <div class="number-card reveal-on-scroll">
-              <span class="number-val">15-Member</span>
+            <div class="number-card" data-tilt>
+              <span class="number-val"><span data-count="15">15</span>-Member</span>
               <span class="number-desc">Team co-founded and led</span>
             </div>
-            <div class="number-card reveal-on-scroll">
-              <span class="number-val">20,000+</span>
+            <div class="number-card" data-tilt>
+              <span class="number-val"><span data-count="800000">800,000</span>+</span>
               <span class="number-desc">Telugu.social platform views</span>
             </div>
-            <div class="number-card reveal-on-scroll highlight">
-              <span class="number-val">Age 14</span>
+            <div class="number-card highlight" data-tilt>
+              <span class="number-val">Age <span data-count="14">14</span></span>
               <span class="number-desc">Professional VR game development since</span>
             </div>
-            <div class="number-card reveal-on-scroll">
+            <div class="number-card" data-tilt>
               <span class="number-val">Thousands</span>
               <span class="number-desc">Of lines of production code shipped</span>
             </div>
@@ -179,103 +226,77 @@
         </div>
       </section>
 
-      <!-- ============ PROFESSIONAL EXPERIENCE ============ -->
-      <section class="experience" id="experience">
+      <!-- ============ EXPERIENCE ============ -->
+      <section class="experience" id="experience" data-track="TRACK 03 — CASE FILES">
         <div class="container">
-          <h2 class="section-title reveal-on-scroll">PROFESSIONAL <span>EXPERIENCE</span></h2>
-          
-          <div class="experience-list">
-            <!-- iB Cricket -->
-            <article class="experience-card reveal-on-scroll">
-              <div class="exp-header">
-                <div class="exp-title-group">
-                  <span class="exp-role">Software Engineer</span>
-                  <h3 class="exp-company">iB Cricket</h3>
-                  <span class="exp-case-title">Case Study: Migrating legacy gameplay systems without breaking production</span>
-                </div>
-                <div class="exp-meta">
-                  <span class="exp-duration">2020 – 2024</span>
-                  <span class="exp-type">VR Game & Backend</span>
-                </div>
-              </div>
-              
-              <div class="exp-body">
-                <div class="exp-info">
-                  <p class="exp-desc">
-                    Contributing to one of India's most successful VR sports titles. Worked across gameplay systems, backend infrastructure, feature development, production releases, and legacy code migration within a multidisciplinary engineering team.
-                  </p>
-                  
-                  <div class="exp-details">
-                    <div class="exp-details-col">
-                      <h4>Key Achievements:</h4>
-                      <ul>
-                        <li>Led migration of legacy peer-to-peer multiplayer systems to WebSocket-based dedicated rooms without production downtime.</li>
-                        <li>Designed dynamic physics modules for batting and swing/spin bowler simulation.</li>
-                        <li>Profiled and refactored core rendering loops to maintain solid 90 FPS on Meta Quest hardware.</li>
-                      </ul>
-                    </div>
-                    <div class="exp-details-col">
-                      <h4>Technologies Used:</h4>
-                      <div class="exp-tech-tags">
-                        <span>Unity</span>
-                        <span>C#</span>
-                        <span>Node.js</span>
-                        <span>WebSockets</span>
-                        <span>AWS</span>
-                        <span>Docker</span>
-                      </div>
-                    </div>
+          <p class="track-label"><span>03</span> Case files</p>
+          <h2 class="section-title section-title--long" data-split="chars">Professional <em>experience</em></h2>
+
+          <div class="case-stack">
+            <article class="case-card">
+              <div class="case-inner">
+                <header class="case-head">
+                  <div>
+                    <span class="case-role">Software Engineer</span>
+                    <h3 class="case-company">iB Cricket</h3>
+                    <p class="case-title">Case Study: Migrating legacy gameplay systems without breaking production</p>
                   </div>
-                </div>
-                
-                <div class="exp-media">
-                  <figure class="media-container">
-                    <img src="assets/ib-cricket.jpg" alt="iB Cricket VR gameplay illustration" />
-                    <figcaption>iB Cricket VR Gameplay Mockup</figcaption>
+                  <div class="case-meta">
+                    <span class="case-years">2020 – 2024</span>
+                    <span class="case-type">VR Game &amp; Backend</span>
+                  </div>
+                </header>
+                <div class="case-body">
+                  <div class="case-info">
+                    <p class="case-desc">
+                      Contributing to one of India's most successful VR sports titles. Worked across gameplay systems,
+                      backend infrastructure, feature development, production releases, and legacy code migration within
+                      a multidisciplinary engineering team.
+                    </p>
+                    <h4>Key achievements</h4>
+                    <ul>
+                      <li>Led migration of legacy peer-to-peer multiplayer systems to WebSocket-based dedicated rooms without production downtime.</li>
+                      <li>Designed dynamic physics modules for batting and swing/spin bowler simulation.</li>
+                      <li>Profiled and refactored core rendering loops to maintain solid 90 FPS on Meta Quest hardware.</li>
+                    </ul>
+                    <div class="tags"><span>Unity</span><span>C#</span><span>Node.js</span><span>WebSockets</span><span>AWS</span><span>Docker</span></div>
+                  </div>
+                  <figure class="case-media" data-cursor="VR">
+                    <div class="case-media-mask"><img src="assets/ib-cricket.jpg" alt="iB Cricket VR gameplay" loading="lazy" /></div>
+                    <figcaption>iB Cricket // VR gameplay</figcaption>
                   </figure>
                 </div>
               </div>
             </article>
 
-            <!-- Telugu.social -->
-            <article class="experience-card reveal-on-scroll">
-              <div class="exp-header">
-                <div class="exp-title-group">
-                  <span class="exp-role">Founder & CEO</span>
-                  <h3 class="exp-company">Telugu.social</h3>
-                  <span class="exp-case-title">Case Study: Scaling authentication and moderation for a student community platform</span>
-                </div>
-                <div class="exp-meta">
-                  <span class="exp-duration">2023 – Present</span>
-                  <span class="exp-type">Co-founded Startup</span>
-                </div>
-              </div>
-              
-              <div class="exp-body no-media">
-                <div class="exp-info">
-                  <p class="exp-desc">
-                    Co-founded and led a 15-member team building technology for student-led communities in Hyderabad.
-                  </p>
-                  
-                  <div class="exp-details">
-                    <div class="exp-details-col">
-                      <h4>Scale & Features:</h4>
-                      <ul>
-                        <li><strong>20,000+</strong> platform views with hyper-localized engagement features.</li>
-                        <li><strong>Event-driven</strong> social platform serving student events in Hyderabad.</li>
-                        <li><strong>Custom ticketing</strong> solutions with secure QR-code ticket validation.</li>
-                      </ul>
-                    </div>
-                    <div class="exp-details-col">
-                      <h4>Technologies Used:</h4>
-                      <div class="exp-tech-tags">
-                        <span>Next.js</span>
-                        <span>Supabase</span>
-                        <span>TypeScript</span>
-                        <span>PostgreSQL</span>
-                        <span>TailwindCSS</span>
-                      </div>
-                    </div>
+            <article class="case-card">
+              <div class="case-inner">
+                <header class="case-head">
+                  <div>
+                    <span class="case-role">Founder &amp; CEO</span>
+                    <h3 class="case-company">Telugu.social</h3>
+                    <p class="case-title">Case Study: Scaling authentication and moderation for a student community platform</p>
+                  </div>
+                  <div class="case-meta">
+                    <span class="case-years">2023 – Present</span>
+                    <span class="case-type">Co-founded Startup</span>
+                  </div>
+                </header>
+                <div class="case-body">
+                  <div class="case-info">
+                    <p class="case-desc">Co-founded and led a 15-member team building technology for student-led communities in Hyderabad.</p>
+                    <h4>Scale &amp; features</h4>
+                    <ul>
+                      <li><strong>800,000+</strong> platform views with hyper-localized engagement features.</li>
+                      <li><strong>Event-driven</strong> social platform serving student events in Hyderabad.</li>
+                      <li><strong>Custom ticketing</strong> solutions with secure QR-code ticket validation.</li>
+                    </ul>
+                    <div class="tags"><span>Next.js</span><span>Supabase</span><span>TypeScript</span><span>PostgreSQL</span><span>TailwindCSS</span></div>
+                  </div>
+                  <div class="case-badge" aria-hidden="true">
+                    <span class="case-badge-num">800K+</span>
+                    <span class="case-badge-label">views</span>
+                    <span class="case-badge-ring"></span>
                   </div>
                 </div>
               </div>
@@ -284,318 +305,213 @@
         </div>
       </section>
 
-      <section class="projects" id="projects">
-        <div class="container">
-          <h2 class="section-title reveal-on-scroll">THE <span>WORK</span></h2>
-
-          <div class="projects-grid">
-            <article class="project-card reveal-on-scroll">
-              <p class="project-index">01</p>
-              <div class="project-head">
-                <h3>Nayaya AI</h3>
-                <span class="project-status">Live</span>
-              </div>
-              <p class="project-tag">TypeScript // React // Gemini</p>
-              <p class="project-copy">
-                AI platform built for lawyers and law firms. Handles legal research, document analysis, and case prep
-                like a junior associate that never sleeps.
-              </p>
-              <a href="https://github.com/meghaboi/nayaya-ai" target="_blank" rel="noreferrer">Open Repo &rarr;</a>
-            </article>
-
-            <article class="project-card reveal-on-scroll">
-              <p class="project-index">02</p>
-              <div class="project-head">
-                <h3>MUNEIGO</h3>
-                <span class="project-status">Ready</span>
-              </div>
-              <p class="project-tag">TypeScript // Node // Postgres // Docker</p>
-              <p class="project-copy">
-                Full-stack AI tool for Model UN delegates with research dossiers, speech writing, counterarguments,
-                admin dashboard, JWT auth, and Docker deployment.
-              </p>
-              <a href="https://github.com/meghaboi/MUNEIGO" target="_blank" rel="noreferrer">Open Repo &rarr;</a>
-            </article>
-
-            <article class="project-card reveal-on-scroll">
-              <p class="project-index">03</p>
-              <div class="project-head">
-                <h3>Telugu Social</h3>
-                <span class="project-status">Live</span>
-              </div>
-              <p class="project-tag">Next.js // Supabase // TypeScript</p>
-              <p class="project-copy">
-                Community platform for Telugu Gen Z with phone OTP auth, city-based profiles, posts, reactions,
-                moderation queue, and forum workflows.
-              </p>
-              <a href="https://github.com/meghaboi/telugu-social" target="_blank" rel="noreferrer">Open Repo &rarr;</a>
-            </article>
-
-            <article class="project-card reveal-on-scroll">
-              <p class="project-index">04</p>
-              <div class="project-head">
-                <h3>MinuteTrails</h3>
-                <span class="project-status">Mobile</span>
-              </div>
-              <p class="project-tag">JavaScript // CSS // Capacitor</p>
-              <p class="project-copy">
-                Mobile-first app with Android build support via Capacitor. Structured as a trail and tracking style
-                product with native packaging.
-              </p>
-              <a href="https://github.com/meghaboi/MinuteTrails" target="_blank" rel="noreferrer">Open Repo &rarr;</a>
-            </article>
-
-            <article class="project-card reveal-on-scroll">
-              <p class="project-index">05</p>
-              <div class="project-head">
-                <h3>Dialectus AI</h3>
-                <span class="project-status">Live</span>
-              </div>
-              <p class="project-tag">TypeScript // HTML // CSS</p>
-              <p class="project-copy">
-                AI debate tool focused on structured arguments, rebuttal practice, and critical thinking workflows for
-                high pressure discussions.
-              </p>
-              <a href="https://github.com/meghaboi/dialectus-ai" target="_blank" rel="noreferrer">Open Repo &rarr;</a>
-            </article>
-
-            <article class="project-card reveal-on-scroll">
-              <p class="project-index">06</p>
-              <div class="project-head">
-                <h3>Saturn Prep</h3>
-                <span class="project-status">WIP</span>
-              </div>
-              <p class="project-tag">Stack details releasing soon</p>
-              <p class="project-copy">
-                SAT prep project in active development. Public technical details are being prepared and will be added
-                as the repo matures.
-              </p>
-              <a href="https://github.com/meghaboi/saturn-prep" target="_blank" rel="noreferrer">Open Repo &rarr;</a>
-            </article>
-
-            <article class="project-card reveal-on-scroll">
-              <p class="project-index">07</p>
-              <div class="project-head">
-                <h3>Why I rebuilt my RAG architecture from scratch</h3>
-                <span class="project-status">Live</span>
-              </div>
-              <div class="project-meta-badge">Modular RAG v2</div>
-              <p class="project-tag">Python // AI</p>
-              <p class="project-copy">
-                Production ready modular RAG pipeline for querying custom documents with LLMs. Built for extensibility,
-                cleaner architecture, and scale.
-              </p>
-              <a href="https://github.com/meghaboi/modular_rag_app_v2" target="_blank" rel="noreferrer">Open Repo &rarr;</a>
-            </article>
-
-            <article class="project-card reveal-on-scroll">
-              <p class="project-index">08</p>
-              <div class="project-head">
-                <h3>CA MRR Website</h3>
-                <span class="project-status">Live</span>
-              </div>
-              <p class="project-tag">HTML // JavaScript // CSS</p>
-              <p class="project-copy">
-                Professional services website build focused on clean storytelling, structured service pages, and
-                conversion oriented layout decisions.
-              </p>
-              <a href="https://github.com/meghaboi/ca-mrr-website" target="_blank" rel="noreferrer">Open Repo &rarr;</a>
-            </article>
-
-            <article class="project-card reveal-on-scroll">
-              <p class="project-index">09</p>
-              <div class="project-head">
-                <h3>Student Events App</h3>
-                <span class="project-status">Private</span>
-              </div>
-              <p class="project-tag">Private repository</p>
-              <p class="project-copy">
-                Student events app is private right now. Public launch is planned once core features and moderation
-                tooling are finalized.
-              </p>
-              <span class="project-link-disabled" aria-disabled="true">Coming soon</span>
-            </article>
-
-            <article class="project-card reveal-on-scroll">
-              <p class="project-index">10</p>
-              <div class="project-head">
-                <h3>Neta Navigator</h3>
-                <span class="project-status">Live</span>
-              </div>
-              <p class="project-tag">TypeScript // React // Gemini</p>
-              <p class="project-copy">
-                Civic accountability platform. Know your leaders. Demand accountability. Lets users inspect Indian
-                politicians and compare public track records.
-              </p>
-              <a href="https://github.com/meghaboi/neta-navigator" target="_blank" rel="noreferrer">Open Repo &rarr;</a>
-            </article>
-
-            <article class="project-card reveal-on-scroll">
-              <p class="project-index">11</p>
-              <div class="project-head">
-                <h3>The Cache</h3>
-                <span class="project-status">Live</span>
-              </div>
-              <p class="project-tag">HTML // CSS // JavaScript</p>
-              <p class="project-copy">
-                A Catalogue of Recovered Digital Artefacts from the Pre-Collapse Era. Built for the Department of Netoric Studies, University of New Carthage (Est. 2089) to classify early 21st-century internet culture.
-              </p>
-              <a href="https://meghaboi.github.io/the-cache/" target="_blank" rel="noreferrer">Visit Site &rarr;</a>
-            </article>
+      <!-- ============ WORK (3D COVERFLOW) ============ -->
+      <section class="work" id="projects" data-track="TRACK 04 — THE WORK">
+        <div class="work-pin">
+          <div class="work-glyphs" data-fx="glyphs" aria-hidden="true"></div>
+          <div class="work-head container">
+            <div>
+              <p class="track-label"><span>04</span> The work</p>
+              <h2 class="section-title" data-split="chars">The <em>work</em></h2>
+            </div>
+            <p class="work-counter hud"><span class="work-current">01</span> / <span class="work-total">11</span></p>
           </div>
+          <div class="work-stage">
+            <div class="work-track">
+              <article class="project-card"><div class="project-inner">
+                <p class="project-index">01</p>
+                <div class="project-head"><h3>Nayaya AI</h3><span class="project-status">Live</span></div>
+                <p class="project-tag">TypeScript // React // Gemini</p>
+                <p class="project-copy">AI platform built for lawyers and law firms. Handles legal research, document analysis, and case prep like a junior associate that never sleeps.</p>
+                <a href="https://github.com/meghaboi/nayaya-ai" target="_blank" rel="noreferrer" data-cursor="OPEN">Open Repo &rarr;</a>
+              </div></article>
+
+              <article class="project-card"><div class="project-inner">
+                <p class="project-index">02</p>
+                <div class="project-head"><h3>MUNEIGO</h3><span class="project-status">Ready</span></div>
+                <p class="project-tag">TypeScript // Node // Postgres // Docker</p>
+                <p class="project-copy">Full-stack AI tool for Model UN delegates with research dossiers, speech writing, counterarguments, admin dashboard, JWT auth, and Docker deployment.</p>
+                <a href="https://github.com/meghaboi/MUNEIGO" target="_blank" rel="noreferrer" data-cursor="OPEN">Open Repo &rarr;</a>
+              </div></article>
+
+              <article class="project-card"><div class="project-inner">
+                <p class="project-index">03</p>
+                <div class="project-head"><h3>Telugu Social</h3><span class="project-status">Live</span></div>
+                <p class="project-tag">Next.js // Supabase // TypeScript</p>
+                <p class="project-copy">Community platform for Telugu Gen Z with phone OTP auth, city-based profiles, posts, reactions, moderation queue, and forum workflows.</p>
+                <a href="https://github.com/meghaboi/telugu-social" target="_blank" rel="noreferrer" data-cursor="OPEN">Open Repo &rarr;</a>
+              </div></article>
+
+              <article class="project-card"><div class="project-inner">
+                <p class="project-index">04</p>
+                <div class="project-head"><h3>MinuteTrails</h3><span class="project-status">Mobile</span></div>
+                <p class="project-tag">JavaScript // CSS // Capacitor</p>
+                <p class="project-copy">Mobile-first app with Android build support via Capacitor. Structured as a trail and tracking style product with native packaging.</p>
+                <a href="https://github.com/meghaboi/MinuteTrails" target="_blank" rel="noreferrer" data-cursor="OPEN">Open Repo &rarr;</a>
+              </div></article>
+
+              <article class="project-card"><div class="project-inner">
+                <p class="project-index">05</p>
+                <div class="project-head"><h3>Dialectus AI</h3><span class="project-status">Live</span></div>
+                <p class="project-tag">TypeScript // HTML // CSS</p>
+                <p class="project-copy">AI debate tool focused on structured arguments, rebuttal practice, and critical thinking workflows for high pressure discussions.</p>
+                <a href="https://github.com/meghaboi/dialectus-ai" target="_blank" rel="noreferrer" data-cursor="OPEN">Open Repo &rarr;</a>
+              </div></article>
+
+              <article class="project-card"><div class="project-inner">
+                <p class="project-index">06</p>
+                <div class="project-head"><h3>Saturn Prep</h3><span class="project-status">WIP</span></div>
+                <p class="project-tag">Stack details releasing soon</p>
+                <p class="project-copy">SAT prep project in active development. Public technical details are being prepared and will be added as the repo matures.</p>
+                <a href="https://github.com/meghaboi/saturn-prep" target="_blank" rel="noreferrer" data-cursor="OPEN">Open Repo &rarr;</a>
+              </div></article>
+
+              <article class="project-card"><div class="project-inner">
+                <p class="project-index">07</p>
+                <div class="project-head"><h3>Why I rebuilt my RAG architecture from scratch</h3><span class="project-status">Live</span></div>
+                <p class="project-tag">Modular RAG v2 // Python // AI</p>
+                <p class="project-copy">Production ready modular RAG pipeline for querying custom documents with LLMs. Built for extensibility, cleaner architecture, and scale.</p>
+                <a href="https://github.com/meghaboi/modular_rag_app_v2" target="_blank" rel="noreferrer" data-cursor="OPEN">Open Repo &rarr;</a>
+              </div></article>
+
+              <article class="project-card"><div class="project-inner">
+                <p class="project-index">08</p>
+                <div class="project-head"><h3>CA MRR Website</h3><span class="project-status">Live</span></div>
+                <p class="project-tag">HTML // JavaScript // CSS</p>
+                <p class="project-copy">Professional services website build focused on clean storytelling, structured service pages, and conversion oriented layout decisions.</p>
+                <a href="https://github.com/meghaboi/ca-mrr-website" target="_blank" rel="noreferrer" data-cursor="OPEN">Open Repo &rarr;</a>
+              </div></article>
+
+              <article class="project-card"><div class="project-inner">
+                <p class="project-index">09</p>
+                <div class="project-head"><h3>Student Events App</h3><span class="project-status">Private</span></div>
+                <p class="project-tag">Private repository</p>
+                <p class="project-copy">Student events app is private right now. Public launch is planned once core features and moderation tooling are finalized.</p>
+                <span class="project-link-disabled" aria-disabled="true">Coming soon</span>
+              </div></article>
+
+              <article class="project-card"><div class="project-inner">
+                <p class="project-index">10</p>
+                <div class="project-head"><h3>Neta Navigator</h3><span class="project-status">Live</span></div>
+                <p class="project-tag">TypeScript // React // Gemini</p>
+                <p class="project-copy">Civic accountability platform. Know your leaders. Demand accountability. Lets users inspect Indian politicians and compare public track records.</p>
+                <a href="https://github.com/meghaboi/neta-navigator" target="_blank" rel="noreferrer" data-cursor="OPEN">Open Repo &rarr;</a>
+              </div></article>
+
+              <article class="project-card"><div class="project-inner">
+                <p class="project-index">11</p>
+                <div class="project-head"><h3>The Cache</h3><span class="project-status">Live</span></div>
+                <p class="project-tag">HTML // CSS // JavaScript</p>
+                <p class="project-copy">A Catalogue of Recovered Digital Artefacts from the Pre-Collapse Era. Built for the Department of Netoric Studies, University of New Carthage (Est. 2089) to classify early 21st-century internet culture.</p>
+                <a href="https://meghaboi.github.io/the-cache/" target="_blank" rel="noreferrer" data-cursor="VISIT">Visit Site &rarr;</a>
+              </div></article>
+            </div>
+          </div>
+          <div class="work-progress" aria-hidden="true"><i></i></div>
         </div>
       </section>
 
-      <section class="skills" id="skills">
+      <!-- ============ STACK ============ -->
+      <section class="stack" id="skills" data-track="TRACK 05 — THE STACK">
         <div class="container">
-          <h2 class="section-title reveal-on-scroll">THE <span>STACK</span></h2>
-
-          <div class="skills-row">
-            <span class="skill-tag">Python</span>
-            <span class="skill-tag">Unity</span>
-            <span class="skill-tag">C#</span>
-            <span class="skill-tag">Game Dev</span>
-            <span class="skill-tag">LLMs</span>
-            <span class="skill-tag">RAG Pipelines</span>
+          <p class="track-label"><span>05</span> The stack</p>
+          <h2 class="sr-only">The stack</h2>
+        </div>
+        <div class="stack-marquees">
+          <div class="marquee-row" data-marquee="1.1">
+            <span>Python ✦ Unity ✦ C# ✦ Game Dev ✦ LLMs ✦ RAG Pipelines ✦&nbsp;</span>
           </div>
-          <div class="skills-row">
-            <span class="skill-tag">Vector DBs</span>
-            <span class="skill-tag">Backend</span>
-            <span class="skill-tag">REST APIs</span>
-            <span class="skill-tag">Web Dev</span>
-            <span class="skill-tag">Git</span>
-            <span class="skill-tag">AI Engineering</span>
+          <div class="marquee-row outline" data-marquee="-0.9">
+            <span>Vector DBs ✦ Backend ✦ REST APIs ✦ Web Dev ✦ Git ✦ AI Engineering ✦&nbsp;</span>
           </div>
         </div>
+        <ul class="sr-only">
+          <li>Python</li><li>Unity</li><li>C#</li><li>Game Dev</li><li>LLMs</li><li>RAG Pipelines</li>
+          <li>Vector DBs</li><li>Backend</li><li>REST APIs</li><li>Web Dev</li><li>Git</li><li>AI Engineering</li>
+        </ul>
       </section>
 
-      <section id="blogs">
+      <!-- ============ BLOG (MIDNIGHT FM) ============ -->
+      <section class="blog" id="blogs" data-track="TRACK 06 — MIDNIGHT FM">
         <div class="container">
-          <h2 class="section-title reveal-on-scroll">THE <span>BLOG</span></h2>
+          <p class="track-label"><span>06</span> Midnight FM — essays</p>
+          <h2 class="section-title" data-split="chars">The <em>blog</em></h2>
 
-          <div class="blogs-grid">
-            <a class="blog-card reveal-on-scroll" href="blog/invested-blindness/">
-              <span class="blog-number">ESSAY 01</span>
-              <h3>Invested Blindness</h3>
-              <p>
-                The thing that made you successful is the same thing that stops you from adapting. How giants go
-                blind, how to spot it in yourself, and how to flip it into a turnaround thesis.
-              </p>
-              <div class="blog-meta">
-                <span>Strategy</span>
-                <span>Long read</span>
-              </div>
-              <span class="blog-cta">Read essay &rarr;</span>
+          <div class="station-list">
+            <a class="station" href="blog/invested-blindness/" data-cursor="READ">
+              <span class="station-freq">88.1</span>
+              <span class="station-main"><span class="station-num">ESSAY 01</span><h3>Invested Blindness</h3>
+                <p>The thing that made you successful is the same thing that stops you from adapting. How giants go blind, how to spot it in yourself, and how to flip it into a turnaround thesis.</p></span>
+              <span class="station-tags"><span>Strategy</span><span>Long read</span></span>
+              <span class="station-arrow" aria-hidden="true">&rarr;</span>
             </a>
-
-            <a class="blog-card reveal-on-scroll" href="blog/prompting-matters-more/">
-              <span class="blog-number">ESSAY 02</span>
-              <h3>Prompting Matters More Now</h3>
-              <p>
-                Everyone thinks prompting is dead because models got smarter. It is the opposite. The ceiling went up,
-                which means the gap between good prompts and lazy prompts got wider than ever.
-              </p>
-              <div class="blog-meta">
-                <span>AI</span>
-                <span>Opinion</span>
-              </div>
-              <span class="blog-cta">Read essay &rarr;</span>
+            <a class="station" href="blog/prompting-matters-more/" data-cursor="READ">
+              <span class="station-freq">90.4</span>
+              <span class="station-main"><span class="station-num">ESSAY 02</span><h3>Prompting Matters More Now</h3>
+                <p>Everyone thinks prompting is dead because models got smarter. It is the opposite. The ceiling went up, which means the gap between good prompts and lazy prompts got wider than ever.</p></span>
+              <span class="station-tags"><span>AI</span><span>Opinion</span></span>
+              <span class="station-arrow" aria-hidden="true">&rarr;</span>
             </a>
-
-            <a class="blog-card reveal-on-scroll" href="blog/distribution-over-product/">
-              <span class="blog-number">ESSAY 03</span>
-              <h3>Distribution Over Product</h3>
-              <p>
-                Good product used to be the whole game. Now it is the entry fee. The moat moved to distribution,
-                audience, data, and brand. Code is no longer a defensible advantage.
-              </p>
-              <div class="blog-meta">
-                <span>Strategy</span>
-                <span>Startups</span>
-              </div>
-              <span class="blog-cta">Read essay &rarr;</span>
+            <a class="station" href="blog/distribution-over-product/" data-cursor="READ">
+              <span class="station-freq">92.7</span>
+              <span class="station-main"><span class="station-num">ESSAY 03</span><h3>Distribution Over Product</h3>
+                <p>Good product used to be the whole game. Now it is the entry fee. The moat moved to distribution, audience, data, and brand. Code is no longer a defensible advantage.</p></span>
+              <span class="station-tags"><span>Strategy</span><span>Startups</span></span>
+              <span class="station-arrow" aria-hidden="true">&rarr;</span>
             </a>
-
-            <a class="blog-card reveal-on-scroll" href="blog/nobody-knows-whats-worth/">
-              <span class="blog-number">ESSAY 04</span>
-              <h3>Nobody Knows What It's Worth</h3>
-              <p>
-                Anthropic at a trillion. Google at four and a half. One of those numbers is wrong. The honest
-                answer is nobody actually knows which one, and the people pricing it have stopped doing the math.
-              </p>
-              <div class="blog-meta">
-                <span>Markets</span>
-                <span>Opinion</span>
-              </div>
-              <span class="blog-cta">Read essay &rarr;</span>
+            <a class="station" href="blog/nobody-knows-whats-worth/" data-cursor="READ">
+              <span class="station-freq">95.0</span>
+              <span class="station-main"><span class="station-num">ESSAY 04</span><h3>Nobody Knows What It's Worth</h3>
+                <p>Anthropic at a trillion. Google at four and a half. One of those numbers is wrong. The honest answer is nobody actually knows which one, and the people pricing it have stopped doing the math.</p></span>
+              <span class="station-tags"><span>Markets</span><span>Opinion</span></span>
+              <span class="station-arrow" aria-hidden="true">&rarr;</span>
             </a>
-
-            <a class="blog-card reveal-on-scroll" href="blog/open-source-won-frontier-broke/">
-              <span class="blog-number">ESSAY 05</span>
-              <h3>Open Source Won. The Frontier Broke.</h3>
-              <p>
-                The gap between open and proprietary models closed in a single year. The frontier hit a wall
-                compute cannot fix. And the most powerful model ever built cannot be released.
-              </p>
-              <div class="blog-meta">
-                <span>AI</span>
-                <span>Long read</span>
-              </div>
-              <span class="blog-cta">Read essay &rarr;</span>
+            <a class="station" href="blog/open-source-won-frontier-broke/" data-cursor="READ">
+              <span class="station-freq">97.3</span>
+              <span class="station-main"><span class="station-num">ESSAY 05</span><h3>Open Source Won. The Frontier Broke.</h3>
+                <p>The gap between open and proprietary models closed in a single year. The frontier hit a wall compute cannot fix. And the most powerful model ever built cannot be released.</p></span>
+              <span class="station-tags"><span>AI</span><span>Long read</span></span>
+              <span class="station-arrow" aria-hidden="true">&rarr;</span>
             </a>
-
-            <a class="blog-card reveal-on-scroll" href="blog/why-gemini-wins/">
-              <span class="blog-number">ESSAY 06</span>
-              <h3>Why Gemini Wins the AI Race</h3>
-              <p>
-                Benchmarks are not the race. Distribution, compute, multimodal data, search, enterprise, and
-                ecosystem are. Google already owns all six. Here is the structural case in ten points.
-              </p>
-              <div class="blog-meta">
-                <span>AI</span>
-                <span>Long read</span>
-              </div>
-              <span class="blog-cta">Read essay &rarr;</span>
+            <a class="station" href="blog/why-gemini-wins/" data-cursor="READ">
+              <span class="station-freq">99.9</span>
+              <span class="station-main"><span class="station-num">ESSAY 06</span><h3>Why Gemini Wins the AI Race</h3>
+                <p>Benchmarks are not the race. Distribution, compute, multimodal data, search, enterprise, and ecosystem are. Google already owns all six. Here is the structural case in ten points.</p></span>
+              <span class="station-tags"><span>AI</span><span>Long read</span></span>
+              <span class="station-arrow" aria-hidden="true">&rarr;</span>
             </a>
-
-            <a class="blog-card reveal-on-scroll" href="blog/trillion-on-vibes/">
-              <span class="blog-number">ESSAY 07</span>
-              <h3>$1.77 Trillion on Vibes</h3>
-              <p>
-                $1.77 trillion valuation. $4.9 billion in losses. The profitable part is Starlink. The space
-                data centers are unproven. xAI is burning a billion a month. Morningstar says it is 48% overvalued.
-              </p>
-              <div class="blog-meta">
-                <span>Markets</span>
-                <span>Opinion</span>
-              </div>
-              <span class="blog-cta">Read essay &rarr;</span>
+            <a class="station" href="blog/trillion-on-vibes/" data-cursor="READ">
+              <span class="station-freq">102.2</span>
+              <span class="station-main"><span class="station-num">ESSAY 07</span><h3>$1.77 Trillion on Vibes</h3>
+                <p>$1.77 trillion valuation. $4.9 billion in losses. The profitable part is Starlink. The space data centers are unproven. xAI is burning a billion a month. Morningstar says it is 48% overvalued.</p></span>
+              <span class="station-tags"><span>Markets</span><span>Opinion</span></span>
+              <span class="station-arrow" aria-hidden="true">&rarr;</span>
             </a>
-
-            <a class="blog-card reveal-on-scroll" href="blog/ai-bubble-debate/">
-              <span class="blog-number">ESSAY 08</span>
-              <h3>The AI Bubble Debate Is Asking the Wrong Question</h3>
-              <p>
-                Stop arguing boom vs. bubble as a binary. The AI story must be split by layer. Infrastructure capex is fundamentals-driven, while the labs and valuation layers carry unresolved risk.
-              </p>
-              <div class="blog-meta">
-                <span>Markets</span>
-                <span>AI</span>
-              </div>
-              <span class="blog-cta">Read essay &rarr;</span>
+            <a class="station" href="blog/ai-bubble-debate/" data-cursor="READ">
+              <span class="station-freq">104.6</span>
+              <span class="station-main"><span class="station-num">ESSAY 08</span><h3>The AI Bubble Debate Is Asking the Wrong Question</h3>
+                <p>Stop arguing boom vs. bubble as a binary. The AI story must be split by layer. Infrastructure capex is fundamentals-driven, while the labs and valuation layers carry unresolved risk.</p></span>
+              <span class="station-tags"><span>Markets</span><span>AI</span></span>
+              <span class="station-arrow" aria-hidden="true">&rarr;</span>
             </a>
           </div>
         </div>
       </section>
 
-      <section class="contact" id="contact">
+      <!-- ============ CONTACT ============ -->
+      <section class="contact" id="contact" data-track="TRACK 07 — LET'S BUILD">
+        <div class="contact-waves" data-fx="waves" aria-hidden="true"></div>
         <div class="container contact-wrap">
-          <h2 class="section-title reveal-on-scroll">LET'S <span>BUILD</span></h2>
-          <p class="contact-copy reveal-on-scroll">Open to freelance projects, collabs, and interesting problems.</p>
+          <p class="track-label"><span>07</span> Outro</p>
+          <h2 class="sr-only">Let's build</h2>
+          <div class="contact-logo" data-fx="neon-contact" aria-hidden="true">
+            <span class="neon-fallback">Let's build</span>
+          </div>
+          <p class="contact-copy">Open to freelance projects, collabs, and interesting problems.</p>
 
           <form
             id="contact-form"
-            class="contact-form reveal-on-scroll"
+            class="contact-form"
             action="https://formsubmit.co/ajax/meghanadh.pamidi@gmail.com"
             method="POST"
           >
@@ -604,16 +520,20 @@
             <input type="hidden" name="_captcha" value="false" />
             <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display: none" />
 
-            <label for="name">NAME</label>
-            <input id="name" name="name" type="text" autocomplete="name" required />
+            <div class="field">
+              <input id="name" name="name" type="text" autocomplete="name" placeholder=" " required />
+              <label for="name">Name</label>
+            </div>
+            <div class="field">
+              <input id="email" name="email" type="email" autocomplete="email" placeholder=" " required />
+              <label for="email">Email</label>
+            </div>
+            <div class="field">
+              <textarea id="message" name="message" rows="4" placeholder=" " required></textarea>
+              <label for="message">Message</label>
+            </div>
 
-            <label for="email">EMAIL</label>
-            <input id="email" name="email" type="email" autocomplete="email" required />
-
-            <label for="message">MESSAGE</label>
-            <textarea id="message" name="message" rows="5" required></textarea>
-
-            <button type="submit" class="submit-btn">SEND MESSAGE &rarr;</button>
+            <button type="submit" class="btn btn-neon submit-btn magnetic" data-cursor="SEND"><span>Send message &rarr;</span></button>
             <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
           </form>
 
@@ -625,11 +545,18 @@
     </main>
 
     <footer class="site-footer">
-      <div class="container">
-        &copy; MEGHANADH PAMIDI // BUILT WITH BORDERS AND SHADOWS
+      <div class="footer-big" aria-hidden="true">MEGHANADH</div>
+      <div class="footer-row">
+        <span>&copy; MEGHANADH PAMIDI</span>
+        <span>MADE AFTER DARK IN HYDERABAD</span>
+        <a href="https://github.com/meghaboi" target="_blank" rel="noreferrer">GITHUB &nearr;</a>
+        <a href="#home" class="to-top">BACK TO TOP &uarr;</a>
       </div>
     </footer>
 
-    <script src="script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+    <script type="module" src="vice/main.js"></script>
   </body>
 </html>

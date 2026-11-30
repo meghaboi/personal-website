@@ -1,7 +1,7 @@
 {
   "name": "og-generator",
   "version": "1.0.0",
-  "description": "OG image generator for meghaboi.qzz.io",
+  "description": "OG image generator for meghanadh.online",
   "main": "generate-og.js",
   "scripts": {
     "generate": "node generate-og.js"
