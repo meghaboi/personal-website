@@ -1,11 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" fill="#FFFDF5"/>
-  <!-- hard shadows first -->
-  <circle cx="20" cy="22" r="9" fill="#000"/>
-  <circle cx="44" cy="22" r="9" fill="#000"/>
-  <circle cx="32" cy="44" r="9" fill="#000"/>
-  <!-- filled dots offset up-left -->
-  <circle cx="18" cy="20" r="9" fill="#FF6B6B" stroke="#000" stroke-width="4"/>
-  <circle cx="42" cy="20" r="9" fill="#FFD93D" stroke="#000" stroke-width="4"/>
-  <circle cx="30" cy="42" r="9" fill="#C4B5FD" stroke="#000" stroke-width="4"/>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1a0838"/>
+      <stop offset="1" stop-color="#0b0420"/>
+    </linearGradient>
+    <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe27a"/>
+      <stop offset=".45" stop-color="#ff9a3c"/>
+      <stop offset="1" stop-color="#ff3f8e"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2.2" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#bg)"/>
+  <!-- horizon grid -->
+  <g stroke="#3ff0ff" stroke-opacity=".55" stroke-width="1.2" fill="none">
+    <path d="M6 52H58M10 57.5H54M32 48V64M22 48L14 64M42 48L50 64"/>
+  </g>
+  <!-- neon M -->
+  <path d="M15 44V15L32 33L49 15V44" fill="none" stroke="#ff3fa4" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"/>
+  <path d="M15 44V15L32 33L49 15V44" fill="none" stroke="url(#sun)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

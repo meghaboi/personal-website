@@ -1,185 +1,69 @@
 /**
- * OG Image Generator — meghanadh.online
+ * Neon Nights OG images + favicons — meghanadh.online
+ *
+ * Renders og-card.html in headless Chrome (real fonts, real CSS) and writes:
+ *   ../og/<slug>.png         1200x630 share cards, one per essay + home
+ *   ../favicon-48.png, ../apple-touch-icon.png, ../icon-192.png, ../icon-512.png
  *
  * Usage:
- *   node generate-og.js --essay "07" --category "MARKETS" --line1 "$1.77 TRILLION" --line2 "ON VIBES" --out "trillion-on-vibes.png"
+ *   node generate-og.js                 # everything
+ *   node generate-og.js --only <slug>   # one card
  *
- * Output goes to ../og/<filename>.png
- *
- * Design:
- *   - 1200x630, cream background (#FFFDF5), black dot grid
- *   - Top-left: yellow rotated label (ESSAY XX // CATEGORY)
- *   - Top-right: 3 circles (coral, yellow, purple) in triangle cluster
- *   - Line 1: solid black bold text
- *   - Line 2: outlined text (white fill, thick black stroke)
- *   - Bottom-left: yellow label (BY MEGHANADH // MEGHABOI.QZZ.IO)
+ * New essay: add a row to ESSAYS ("|" splits title lines). Chrome path can be overridden with CHROME_PATH.
  */
-
-const { createCanvas } = require('@napi-rs/canvas');
-const fs = require('fs');
+const puppeteer = require('puppeteer-core');
 const path = require('path');
+const fs = require('fs');
 
-// ── CLI args ──────────────────────────────────────────────────────────────────
-const args = process.argv.slice(2);
-const getArg = (flag, fallback) => {
-  const i = args.indexOf(flag);
-  return i !== -1 && args[i + 1] ? args[i + 1] : fallback;
-};
+const ROOT = path.join(__dirname, '..');
+const CHROME = process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 
-const essay    = getArg('--essay',    '07');
-const category = getArg('--category', 'MARKETS');
-const line1    = getArg('--line1',    '$1.77 TRILLION');
-const line2    = getArg('--line2',    'ON VIBES');
-const outFile  = getArg('--out',      'og-output.png');
+const ESSAYS = [
+  { slug: 'invested-blindness', n: '01', cat: 'STRATEGY', title: 'Invested|Blindness' },
+  { slug: 'prompting-matters-more', n: '02', cat: 'AI', title: 'Prompting|Matters|More Now' },
+  { slug: 'distribution-over-product', n: '03', cat: 'STRATEGY', title: 'Distribution|Over Product' },
+  { slug: 'nobody-knows-whats-worth', n: '04', cat: 'MARKETS', title: 'Nobody Knows|What It\u2019s Worth' },
+  { slug: 'open-source-won-frontier-broke', n: '05', cat: 'AI', title: 'Open Source Won.|The Frontier|Broke.' },
+  { slug: 'why-gemini-wins', n: '06', cat: 'AI', title: 'Why Gemini|Wins the|AI Race' },
+  { slug: 'trillion-on-vibes', n: '07', cat: 'MARKETS', title: '$1.77 Trillion|On Vibes' },
+  { slug: 'ai-bubble-debate', n: '08', cat: 'MARKETS', title: 'The AI Bubble|Debate Is Asking|The Wrong Question' }
+];
 
-// ── Canvas setup ──────────────────────────────────────────────────────────────
-const W = 1200;
-const H = 630;
-const canvas = createCanvas(W, H);
-const ctx = canvas.getContext('2d');
+const only = (() => {
+  const i = process.argv.indexOf('--only');
+  return i > -1 ? process.argv[i + 1] : null;
+})();
 
-// ── Background ────────────────────────────────────────────────────────────────
-ctx.fillStyle = '#FFFDF5';
-ctx.fillRect(0, 0, W, H);
+(async () => {
+  const browser = await puppeteer.launch({ executablePath: CHROME, headless: true });
+  const page = await browser.newPage();
+  const card = 'file:///' + path.join(__dirname, 'og-card.html').replace(/\\/g, '/');
+  fs.mkdirSync(path.join(ROOT, 'og'), { recursive: true });
 
-// ── Dot grid ──────────────────────────────────────────────────────────────────
-ctx.fillStyle = 'rgba(0,0,0,0.18)';
-const DOT_GAP = 22;
-const DOT_R   = 1.4;
-for (let x = DOT_GAP; x < W; x += DOT_GAP) {
-  for (let y = DOT_GAP; y < H; y += DOT_GAP) {
-    ctx.beginPath();
-    ctx.arc(x, y, DOT_R, 0, Math.PI * 2);
-    ctx.fill();
+  const shoot = async (query, out) => {
+    await page.setViewport({ width: 1200, height: 630, deviceScaleFactor: 1 });
+    await page.goto(`${card}?${new URLSearchParams(query)}`, { waitUntil: 'networkidle0' });
+    await page.waitForSelector('body[data-ready]');
+    await page.screenshot({ path: out });
+    console.log('✓', path.relative(ROOT, out));
+  };
+
+  if (!only || only === 'home') await shoot({ mode: 'home' }, path.join(ROOT, 'og', 'home.png'));
+  for (const e of ESSAYS) {
+    if (only && only !== e.slug) continue;
+    await shoot({ n: e.n, cat: e.cat, title: e.title }, path.join(ROOT, 'og', `${e.slug}.png`));
   }
-}
 
-// ── Helpers ───────────────────────────────────────────────────────────────────
-
-/** Rounded rect path helper */
-function roundRect(ctx, x, y, w, h, r) {
-  ctx.beginPath();
-  ctx.moveTo(x + r, y);
-  ctx.lineTo(x + w - r, y);
-  ctx.quadraticCurveTo(x + w, y, x + w, y + r);
-  ctx.lineTo(x + w, y + h - r);
-  ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
-  ctx.lineTo(x + r, y + h);
-  ctx.quadraticCurveTo(x, y + h, x, y + h - r);
-  ctx.lineTo(x, y + r);
-  ctx.quadraticCurveTo(x, y, x + r, y);
-  ctx.closePath();
-}
-
-/** Draw a yellow pill label, optionally rotated */
-function drawLabel(text, x, y, rotation = 0) {
-  ctx.save();
-  ctx.translate(x, y);
-  ctx.rotate(rotation);
-
-  ctx.font = 'bold 20px Arial';
-  const tw = ctx.measureText(text).width;
-  const pad = 14;
-  const bw = tw + pad * 2;
-  const bh = 40;
-
-  roundRect(ctx, 0, 0, bw, bh, 5);
-  ctx.fillStyle = '#F5CF1B';
-  ctx.fill();
-  ctx.strokeStyle = '#111111';
-  ctx.lineWidth = 3;
-  ctx.stroke();
-
-  ctx.fillStyle = '#111111';
-  ctx.textBaseline = 'middle';
-  ctx.textAlign = 'left';
-  ctx.fillText(text, pad, bh / 2);
-
-  ctx.restore();
-}
-
-/** Draw the 3-circle cluster (coral top-left, yellow top-right, purple bottom-center) */
-function drawCircles(cx, cy) {
-  const R   = 48;
-  const gap = 8; // overlap gap
-
-  const positions = [
-    { x: cx - R - gap / 2, y: cy - R / 2, color: '#F0706A' }, // coral, top-left
-    { x: cx + gap / 2,     y: cy - R / 2, color: '#F5CF1B' }, // yellow, top-right
-    { x: cx - R / 2,       y: cy + R / 2 + 4, color: '#A89AC9' }, // purple, bottom-center
-  ];
-
-  positions.forEach(({ x, y, color }) => {
-    ctx.beginPath();
-    ctx.arc(x + R, y + R, R, 0, Math.PI * 2);
-    ctx.fillStyle = color;
-    ctx.fill();
-    ctx.strokeStyle = '#111111';
-    ctx.lineWidth = 5;
-    ctx.stroke();
-  });
-}
-
-/** Auto-size font so text fits within maxWidth */
-function fitFont(text, maxWidth, maxSize, weight = 'bold') {
-  let size = maxSize;
-  ctx.font = `${weight} ${size}px Arial`;
-  while (ctx.measureText(text).width > maxWidth && size > 40) {
-    size -= 2;
-    ctx.font = `${weight} ${size}px Arial`;
+  if (!only) {
+    const svg = fs.readFileSync(path.join(ROOT, 'favicon.svg'), 'utf8');
+    for (const [name, size] of [['favicon-48.png', 48], ['apple-touch-icon.png', 180], ['icon-192.png', 192], ['icon-512.png', 512]]) {
+      await page.setViewport({ width: size, height: size, deviceScaleFactor: 1 });
+      // apple-touch-icon gets a full-bleed background (iOS rounds corners itself)
+      const bleed = name === 'apple-touch-icon.png' ? 'background:#0b0420;' : '';
+      await page.setContent(`<html><body style="margin:0;${bleed}">${svg.replace('<svg ', `<svg width="${size}" height="${size}" `)}</body></html>`);
+      await page.screenshot({ path: path.join(ROOT, name), omitBackground: !bleed, clip: { x: 0, y: 0, width: size, height: size } });
+      console.log('✓', name);
+    }
   }
-  return size;
-}
-
-// ── Layout constants ───────────────────────────────────────────────────────────
-const PAD       = 52;
-const MAX_TW    = W - PAD * 2 - 160; // leave room for circles on right
-
-// ── Top-left label ─────────────────────────────────────────────────────────────
-drawLabel(`ESSAY ${essay} // ${category}`, PAD, 44, -0.03);
-
-// ── Top-right circles ──────────────────────────────────────────────────────────────
-drawCircles(W - 230, -4);
-
-// ── Title text ────────────────────────────────────────────────────────────────
-const size1 = fitFont(line1, MAX_TW, 148, 'bold');
-const size2 = fitFont(line2, MAX_TW, 148, 'bold');
-const titleSize = Math.min(size1, size2);
-
-const lineH    = titleSize * 1.08;
-const totalH   = lineH * 2;
-const startY   = (H - totalH) / 2 + titleSize * 0.18;
-
-// Line 1 — solid black
-ctx.font = `bold ${titleSize}px Arial`;
-ctx.textBaseline = 'top';
-ctx.textAlign = 'left';
-ctx.fillStyle = '#111111';
-ctx.fillText(line1, PAD, startY);
-
-// Line 2 — outlined (white fill, thick black stroke) — the signature style
-ctx.font = `bold ${titleSize}px Arial`;
-ctx.textBaseline = 'top';
-ctx.lineWidth = titleSize * 0.085;
-ctx.lineJoin = 'round';
-ctx.strokeStyle = '#111111';
-ctx.strokeText(line2, PAD, startY + lineH);
-ctx.fillStyle = '#FFFDF5';
-ctx.fillText(line2, PAD, startY + lineH);
-
-// ── Bottom-left label ─────────────────────────────────────────────────────────
-drawLabel('BY MEGHANADH // MEGHABOI.QZZ.IO', PAD, H - 44 - 40, 0.0);
-
-// ── Save ──────────────────────────────────────────────────────────────────────
-const outDir = path.join(__dirname, '..', 'og');
-if (!fs.existsSync(outDir)) fs.mkdirSync(outDir, { recursive: true });
-
-const outPath = path.join(outDir, outFile);
-const buffer  = canvas.toBuffer('image/png');
-fs.writeFileSync(outPath, buffer);
-
-console.log(`✓ OG image saved → og/${outFile}`);
-console.log(`  Essay    : ${essay}`);
-console.log(`  Category : ${category}`);
-console.log(`  Line 1   : ${line1}`);
-console.log(`  Line 2   : ${line2}`);
+  await browser.close();
+})();

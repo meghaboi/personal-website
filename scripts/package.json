@@ -7,6 +7,6 @@
     "generate": "node generate-og.js"
   },
   "dependencies": {
-    "@napi-rs/canvas": "^0.1.53"
+    "puppeteer-core": "^23.11.1"
   }
 }
