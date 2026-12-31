@@ -601,6 +601,17 @@ function initScroll() {
 
   // Experience: stacking case files.
   const cases = $$('.case-card');
+  // Cards taller than the viewport pin by their bottom edge, so nothing gets covered before it is read.
+  const pinCases = () => {
+    cases.forEach(card => {
+      card.style.top = '';
+      const base = parseFloat(getComputedStyle(card).top) || 0;
+      card.style.top = `${Math.min(base, window.innerHeight - card.offsetHeight - 24)}px`;
+    });
+  };
+  pinCases();
+  window.addEventListener('resize', pinCases);
+  document.fonts?.ready.then(pinCases);
   cases.forEach((card, i) => {
     gsap.from(card, {
       y: 120,

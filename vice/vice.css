@@ -1120,6 +1120,15 @@ section {
 .case-card:nth-child(2) {
   top: 120px;
 }
+.case-card:nth-child(3) {
+  top: 144px;
+}
+.case-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
 .case-inner {
   position: relative;
   padding: clamp(24px, 3.4vw, 48px);
@@ -1868,7 +1877,8 @@ section {
     min-height: 150px;
   }
   .case-card,
-  .case-card:nth-child(2) {
+  .case-card:nth-child(2),
+  .case-card:nth-child(3) {
     top: 76px;
   }
   .case-head {
