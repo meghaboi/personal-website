@@ -632,8 +632,9 @@ function initScroll() {
           scrollTrigger: { trigger: mask, start: 'top 85%' }
         }
       );
-      gsap.fromTo(
-        $('img', mask),
+      const img = $('img', mask);
+      if (img) gsap.fromTo(
+        img,
         { scale: 1.35, yPercent: -6 },
         { scale: 1, yPercent: 6, ease: 'none', scrollTrigger: { trigger: mask, start: 'top bottom', end: 'bottom top', scrub: true } }
       );

@@ -1245,6 +1245,7 @@ section {
   position: relative;
 }
 .case-media-mask {
+  position: relative;
   border-radius: 20px;
   overflow: hidden;
   aspect-ratio: 4 / 3;
@@ -1258,13 +1259,75 @@ section {
   filter: saturate(1.15) contrast(1.05);
   will-change: transform;
 }
-.case-media::after {
+.case-media-mask:not(.case-media-mask--map)::after {
   content: '';
   position: absolute;
   inset: 0;
   border-radius: 20px;
   background: linear-gradient(180deg, transparent 50%, rgba(255, 63, 164, 0.25)), repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.18) 0 1px, transparent 1px 3px);
   pointer-events: none;
+}
+.case-media-mask--map {
+  background: radial-gradient(60% 50% at 50% 50%, rgba(255, 63, 164, 0.22), transparent 75%), #0b0420;
+}
+.ic-map {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.ic-map text {
+  text-anchor: middle;
+  font-family: var(--body, 'Space Grotesk', sans-serif);
+  font-size: 23px;
+  font-weight: 500;
+  fill: #f6eaff;
+}
+.ic-map .ic-label {
+  font-family: var(--mono);
+  font-size: 19px;
+  fill: var(--muted);
+}
+.ic-map .ic-name {
+  font-family: var(--display);
+  font-size: 40px;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+}
+.ic-map .ic-sub {
+  font-size: 21px;
+  fill: #ffc2e2;
+}
+.ic-agent rect,
+.ic-compute rect {
+  fill: #1a0a3a;
+  stroke: var(--cyan);
+  stroke-width: 1.5;
+}
+.ic-compute rect {
+  stroke: var(--sun-2);
+}
+.ic-core {
+  fill: #2a0b45;
+  stroke: var(--pink);
+  stroke-width: 2.5;
+  filter: drop-shadow(0 0 14px rgba(255, 63, 164, 0.7));
+}
+.ic-wire path,
+.ic-flow path {
+  fill: none;
+  stroke: rgba(190, 150, 255, 0.35);
+  stroke-width: 2;
+}
+.ic-flow path {
+  stroke: var(--pink);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-dasharray: 14 86;
+  animation: ic-flow 2.8s linear infinite;
+}
+@keyframes ic-flow {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: 0; }
 }
 .case-media figcaption {
   margin-top: 10px;
